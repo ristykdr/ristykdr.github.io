@@ -1,97 +1,129 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Sistem Absensi Ujian</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background: #eef2f3; }
+        .container { max-width: 450px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #333; }
+        label { font-weight: bold; display: block; margin-top: 10px; }
+        input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; margin-top: 20px; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; }
+        .btn-submit { background: #007bff; color: white; }
+        
+        /* Gaya untuk Modal Konfirmasi */
+        .modal { display: none; position: fixed; z-index: 1; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); }
+        .modal-content { background: white; margin: 20% auto; padding: 25px; border-radius: 10px; width: 80%; max-width: 350px; text-align: center; }
+        .btn-confirm { background: #28a745; color: white; margin-bottom: 10px; }
+        .btn-cancel { background: #dc3545; color: white; }
+
+        #camera-feed { width: 100%; border-radius: 8px; margin-top: 10px; display: block; transform: scaleX(-1); /* mirror effect */ }
+    </style>
 </head>
-
 <body>
-    <header>
-        <nav>
-            <ul>
-                <li><a href="#">Home</a></li>
-                <li><a href="#">Profil</a></li>
-                <li><a href="#">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main>
-        <div id="content">
-            <article>
-                <h1>Home</h1>
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Provident temporibus soluta voluptas.
-                    Dolores, explicabo. Nisi assumenda, praesentium earum saepe eos molestias libero aperiam soluta
-                    dolore consequatur ullam, officiis voluptatem. Modi!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Sint tempora dicta fuga, error nemo eum,
-                    deleniti cumque omnis odit cupiditate ut facilis delectus est, placeat expedita quam sunt reiciendis
-                    recusandae.
-                    Lorem ipsum dolor sit, amet consectetur adipisicing elit. Hic quas inventore, ab, est obcaecati unde
-                    sit quaerat officia cupiditate non dicta explicabo quisquam incidunt minima nesciunt placeat
-                    pariatur aliquam modi?
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quae natus, sint dignissimos repudiandae
-                    dolores fugit, nisi amet quod quibusdam temporibus, eaque odio corrupti id voluptates a excepturi
-                    aut praesentium nemo.
-                    Lorem ipsum, dolor sit amet consectetur adipisicing elit. Aliquam quaerat quos quo, nisi, adipisci
-                    eaque consectetur non dignissimos accusantium voluptate architecto velit delectus ducimus vel
-                    veniam! Repellat cum qui sunt?
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam sapiente nisi, cumque eveniet
-                    itaque eos mollitia ab quos nesciunt ut, repudiandae voluptatum deserunt labore. Suscipit hic
-                    voluptatum enim fugiat. Consequatur.
-                </p>
-            </article>
-            <article>
-                <h1>Profil</h1>
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Provident temporibus soluta voluptas.
-                    Dolores, explicabo. Nisi assumenda, praesentium earum saepe eos molestias libero aperiam soluta
-                    dolore consequatur ullam, officiis voluptatem. Modi!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Sint tempora dicta fuga, error nemo eum,
-                    deleniti cumque omnis odit cupiditate ut facilis delectus est, placeat expedita quam sunt reiciendis
-                    recusandae.
-                    Lorem ipsum dolor sit, amet consectetur adipisicing elit. Hic quas inventore, ab, est obcaecati unde
-                    sit quaerat officia cupiditate non dicta explicabo quisquam incidunt minima nesciunt placeat
-                    pariatur aliquam modi?
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quae natus, sint dignissimos repudiandae
-                    dolores fugit, nisi amet quod quibusdam temporibus, eaque odio corrupti id voluptates a excepturi
-                    aut praesentium nemo.
-                    Lorem ipsum, dolor sit amet consectetur adipisicing elit. Aliquam quaerat quos quo, nisi, adipisci
-                    eaque consectetur non dignissimos accusantium voluptate architecto velit delectus ducimus vel
-                    veniam! Repellat cum qui sunt?
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam sapiente nisi, cumque eveniet
-                    itaque eos mollitia ab quos nesciunt ut, repudiandae voluptatum deserunt labore. Suscipit hic
-                    voluptatum enim fugiat. Consequatur.
-                </p>
-            </article>
-            <article>
-                <h1>Contact</h1>
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Provident temporibus soluta voluptas.
-                    Dolores, explicabo. Nisi assumenda, praesentium earum saepe eos molestias libero aperiam soluta
-                    dolore consequatur ullam, officiis voluptatem. Modi!
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Sint tempora dicta fuga, error nemo eum,
-                    deleniti cumque omnis odit cupiditate ut facilis delectus est, placeat expedita quam sunt reiciendis
-                    recusandae.
-                    Lorem ipsum dolor sit, amet consectetur adipisicing elit. Hic quas inventore, ab, est obcaecati unde
-                    sit quaerat officia cupiditate non dicta explicabo quisquam incidunt minima nesciunt placeat
-                    pariatur aliquam modi?
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quae natus, sint dignissimos repudiandae
-                    dolores fugit, nisi amet quod quibusdam temporibus, eaque odio corrupti id voluptates a excepturi
-                    aut praesentium nemo.
-                    Lorem ipsum, dolor sit amet consectetur adipisicing elit. Aliquam quaerat quos quo, nisi, adipisci
-                    eaque consectetur non dignissimos accusantium voluptate architecto velit delectus ducimus vel
-                    veniam! Repellat cum qui sunt?
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam sapiente nisi, cumque eveniet
-                    itaque eos mollitia ab quos nesciunt ut, repudiandae voluptatum deserunt labore. Suscipit hic
-                    voluptatum enim fugiat. Consequatur.
-                </p>
-            </article>
-        </div>
-        <aside>
-            <div id="fotoprofil"></div>
-            <div id="sosmed"></div>
-        </aside>
-    </main>
-    <footer>&copy; copyright Aidina Ristyawan 2025</footer>
-</body>
 
+<div class="container">
+    <h2>Absensi Ujian</h2>
+    <form id="ujianForm">
+        <label>Nama Lengkap:</label>
+        <input type="text" id="nama" required placeholder="Contoh: Budi Sudarsono">
+        
+        <label>NPM:</label>
+        <input type="number" id="npm" required placeholder="Masukkan NPM">
+
+        <label>Kelas:</label>
+        <input type="text" id="kelas" required placeholder="Contoh: 3KA01">
+        
+        <label>Mata Kuliah:</label>
+        <input type="text" id="matkul" required placeholder="Nama Mata Kuliah">
+
+        <video id="camera-feed" autoplay playsinline></video>
+        <canvas id="canvas" style="display:none;"></canvas>
+
+        <button type="submit" class="btn-submit">Kirim Absensi</button>
+    </form>
+</div>
+
+<div id="confirmModal" class="modal">
+    <div class="modal-content">
+        <p style="font-size: 18px; font-weight: bold;">Apakah Anda sedang ujian?</p>
+        <button id="confirmYes" class="btn-confirm">Ya, Silahkan Selfie</button>
+        <button id="confirmNo" class="btn-cancel">Tidak</button>
+    </div>
+</div>
+
+<script>
+    // 1. Inisialisasi Supabase (GANTI DENGAN DATA ANDA)
+    const SUPABASE_URL = 'https://pheksscbgyvcsbhriyln.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_61JLIZuAZc6EcltBhjStXw_pj8J9smH';
+    const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const video = document.getElementById('camera-feed');
+    const canvas = document.getElementById('canvas');
+    const form = document.getElementById('ujianForm');
+    const modal = document.getElementById('confirmModal');
+
+    // 2. Akses Kamera Smartphone
+    async function startCamera() {
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+            video.srcObject = stream;
+        } catch (err) {
+            alert("Error: Izin kamera diperlukan untuk ujian.");
+        }
+    }
+    startCamera();
+
+    // 3. Logika Submit Form
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        modal.style.display = "block"; // Tampilkan Pop-up
+    });
+
+    // Tombol "Tidak" di Modal
+    document.getElementById('confirmNo').onclick = () => {
+        modal.style.display = "none";
+    };
+
+    // Tombol "Ya, Silahkan Selfie" di Modal
+    document.getElementById('confirmYes').onclick = async () => {
+        modal.style.display = "none";
+        
+        // Ambil Foto dari video stream
+        const context = canvas.getContext('2d');
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const fotoBase64 = canvas.toDataURL('image/jpeg', 0.7); // Kompresi 70% agar hemat storage
+
+        // Ambil Data Form
+        const dataInput = {
+            nama: document.getElementById('nama').value,
+            npm: document.getElementById('npm').value,
+            kelas: document.getElementById('kelas').value,
+            matkul: document.getElementById('matkul').value,
+            foto: fotoBase64
+        };
+
+        // Kirim ke Supabase
+        try {
+            const { data, error } = await supabase
+                .from('absensi_ujian')
+                .insert([dataInput]);
+
+            if (error) throw error;
+
+            alert("Berhasil! Absensi dan Foto Anda telah tersimpan.");
+            form.reset();
+        } catch (err) {
+            console.error(err);
+            alert("Gagal mengirim data: " + err.message);
+        }
+    };
+</script>
+
+</body>
 </html>
