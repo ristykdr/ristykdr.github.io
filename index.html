@@ -1,4 +1,630 @@
 <!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aidina Ristyawan, M.Kom. | Founder & CEO PT SISBITE | AI Researcher</title>
+  <meta name="description" content="Portofolio resmi Aidina Ristyawan, M.Kom. — Founder & CEO PT SISBITE, Peneliti AI (h-index 12, 504 sitasi), dan Dosen Sistem Informasi." />
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  
+  <!-- Tailwind CSS via CDN (Standalone untuk GitHub Pages) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#071120',
+              900: '#0b192c',
+              800: '#132744',
+              700: '#1e3a63',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Pengaturan khusus cetak/PDF agar tampilan rapi saat investor menekan tombol Cetak/Simpan PDF */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      header, section, footer {
+        break-inside: avoid;
+      }
+      .hero-bg {
+        background: #0b192c !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .card-shadow {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- Navigasi Atas -->
+  <nav class="sticky top-0 z-50 bg-navy-950/95 backdrop-blur-md border-b border-slate-800/80 text-white no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="font-display font-bold text-base sm:text-lg tracking-tight flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white font-extrabold text-sm">AR</span>
+        <span>Aidina Ristyawan</span>
+      </a>
+
+      <!-- Menu Navigasi Desktop -->
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#traction" class="hover:text-white transition" data-i18n="nav_traction">Traksi Utama</a>
+        <a href="#experience" class="hover:text-white transition" data-i18n="nav_experience">Pengalaman</a>
+        <a href="#research" class="hover:text-white transition" data-i18n="nav_research">Riset & Publikasi</a>
+        <a href="#stack" class="hover:text-white transition" data-i18n="nav_stack">Teknologi</a>
+        <a href="#contact" class="hover:text-white transition" data-i18n="nav_contact">Kontak</a>
+      </div>
+
+      <!-- Kontrol Bahasa & Cetak -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Toggle Bahasa ID / EN -->
+        <div class="inline-flex rounded-lg bg-navy-800 p-0.5 border border-slate-700" role="group" aria-label="Language Switcher">
+          <button type="button" id="btn-id" onclick="setLanguage('id')" class="px-2.5 py-1 text-xs font-semibold rounded-md bg-blue-600 text-white transition">ID</button>
+          <button type="button" id="btn-en" onclick="setLanguage('en')" class="px-2.5 py-1 text-xs font-semibold rounded-md text-slate-300 hover:text-white transition">EN</button>
+        </div>
+
+        <!-- Tombol Cetak / Simpan PDF -->
+        <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition" title="Cetak atau Simpan sebagai PDF">
+          <svg class="w-3.5 h-3.5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
+          </svg>
+          <span class="hidden sm:inline" data-i18n="btn_print">Cetak / PDF</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section & Ringkasan Eksekutif (Investor Profile) -->
+  <header class="hero-bg bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="max-w-4xl">
+        <!-- Badge Status Pendanaan Pre-Seed -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-300 text-xs sm:text-sm font-medium mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span data-i18n="hero_badge">Terbuka untuk Pendanaan Pre-Seed & Kemitraan Strategis AI / EdTech</span>
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Aidina Ristyawan, M.Kom.
+        </h1>
+        <p class="mt-3 text-lg sm:text-xl font-semibold text-blue-300" data-i18n="hero_role">
+          Founder & CEO, PT SISBITE | Peneliti AI & Dosen Sistem Informasi
+        </p>
+
+        <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-300">
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span data-i18n="hero_location">Kediri, Jawa Timur, Indonesia</span>
+          </span>
+          <span class="text-slate-600">•</span>
+          <a href="https://sisbite.com" target="_blank" rel="noopener noreferrer" class="hover:text-white underline decoration-blue-400/60 underline-offset-4 transition">sisbite.com</a>
+        </div>
+
+        <!-- Ringkasan Eksekutif -->
+        <div class="mt-8 p-5 sm:p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-blue-300 mb-2" data-i18n="exec_label">
+            Ringkasan Eksekutif (Profil Investor)
+          </h2>
+          <p class="text-slate-200 text-sm sm:text-base leading-relaxed" data-i18n="exec_summary">
+            Pendiri startup EdTech berbasis kecerdasan buatan (AI-driven EdTech), peneliti Machine Learning dengan <strong>h-index 12 dan 504 sitasi</strong>, serta dosen Sistem Informasi dengan rekam jejak kepemimpinan komersial. Menggabungkan riset terapan Large Language Models (LLM), Retrieval-Augmented Generation (RAG), dan rekayasa perangkat lunak full-stack untuk membangun ekosistem pembelajaran dan asesmen otomatis di <strong>PT SISBITE</strong>. Terbukti mengakuisisi <strong>316+ siswa aktif</strong> secara organik sekaligus memimpin tim pemasaran digital yang membukukan transaksi properti senilai <strong>Rp2,5 miliar</strong>. Saat ini membuka putaran pendanaan <strong>Pre-Seed</strong> untuk mengakselerasi skala adopsi platform edukasi AI SISBITE.
+          </p>
+        </div>
+
+        <!-- Tombol Aksi Utama (CTA) -->
+        <div class="mt-8 flex flex-wrap items-center gap-3 sm:gap-4 no-print">
+          <a href="mailto:admin@sisbite.com?subject=Diskusi%20Investasi%20Pre-Seed%20%2F%20Kemitraan%20PT%20SISBITE" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-600/25 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span data-i18n="cta_business">Hubungi Bisnis (admin@sisbite.com)</span>
+          </a>
+
+          <a href="https://sisbite.com/courses" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white text-navy-900 hover:bg-slate-100 font-semibold text-sm transition">
+            <span data-i18n="cta_courses">Jelajahi Kursus SISBITE</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+
+          <a href="https://www.linkedin.com/in/aidina-ristyawan/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 border border-slate-700 text-slate-200 font-semibold text-sm transition">
+            <svg class="w-4 h-4 text-blue-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+
+          <a href="mailto:aidinaristi@unpkediri.ac.id" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 border border-slate-700 text-slate-200 font-semibold text-sm transition">
+            <span data-i18n="cta_academic">Email Akademik</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
+
+    <!-- Bagian 1: Sorotan Pencapaian Utama (Key Traction & Metrics) -->
+    <section id="traction" aria-labelledby="traction-heading">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600" data-i18n="traction_eyebrow">Validasi & Bukti Eksekusi</span>
+          <h2 id="traction-heading" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1" data-i18n="traction_title">
+            Sorotan Pencapaian Utama
+          </h2>
+        </div>
+        <p class="text-sm text-slate-500" data-i18n="traction_sub">Founder-Market Fit: Riset AI + Rekayasa SaaS + Akuisisi Komersial</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Kartu Traksi 1: EdTech -->
+        <div class="card-shadow bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:border-blue-300 transition">
+          <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-600" data-i18n="metric1_tag">Validasi Pengguna EdTech</p>
+          <p class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1" data-i18n="metric1_value">316+ Siswa</p>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed" data-i18n="metric1_desc">
+            Pengguna aktif di platform pembelajaran <strong>sisbite.com/courses</strong> dengan modul penilaian esai otomatis berbasis AI dan respons kelas interaktif kode QR.
+          </p>
+        </div>
+
+        <!-- Kartu Traksi 2: Riset AI -->
+        <div class="card-shadow bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:border-blue-300 transition">
+          <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+          </div>
+          <p class="text-xs font-bold uppercase tracking-wider text-indigo-600" data-i18n="metric2_tag">Otoritas Riset AI & ML</p>
+          <p class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1" data-i18n="metric2_value">h-index 12 • 504 Sitasi</p>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed" data-i18n="metric2_desc">
+            Rekam jejak publikasi ilmiah bereputasi pada bidang Machine Learning, Large Language Models (LLM/SLM), RAG, dan Computer Vision.
+          </p>
+        </div>
+
+        <!-- Kartu Traksi 3: Kepemimpinan Komersial -->
+        <div class="card-shadow bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:border-blue-300 transition">
+          <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            </svg>
+          </div>
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-600" data-i18n="metric3_tag">Eksekusi Komersial & Tim</p>
+          <p class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1" data-i18n="metric3_value">Rp2,5 Miliar GMV</p>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed" data-i18n="metric3_desc">
+            Membukukan penjualan 3 unit properti dalam 12 bulan terakhir melalui kepemimpinan tim beranggotakan 9 agen pemasaran digital di Rumah Halal Indonesia.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian 2: Pengalaman Kepemimpinan & Kewirausahaan -->
+    <section id="experience" aria-labelledby="experience-heading">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600" data-i18n="exp_eyebrow">Rekam Jejak Eksekusi</span>
+        <h2 id="experience-heading" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1" data-i18n="exp_title">
+          Pengalaman Kepemimpinan & Kewirausahaan
+        </h2>
+      </div>
+
+      <div class="space-y-6">
+        <!-- Peran 1: PT SISBITE -->
+        <article class="card-shadow bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-sm relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1.5 h-full bg-blue-600"></div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div>
+              <h3 class="font-display text-xl font-bold text-slate-900">Founder & Chief Executive Officer</h3>
+              <p class="text-blue-600 font-semibold text-sm mt-0.5">
+                PT SISBITE (<a href="https://sisbite.com" target="_blank" rel="noopener noreferrer" class="underline hover:text-blue-800">sisbite.com</a>)
+              </p>
+            </div>
+            <div class="text-sm font-medium text-slate-500 sm:text-right">
+              <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 font-semibold text-xs" data-i18n="exp1_period">2026 – Sekarang</span>
+              <p class="mt-1 text-xs text-slate-500" data-i18n="exp1_loc">Kediri, Jawa Timur</p>
+            </div>
+          </div>
+          <ul class="mt-4 space-y-2.5 text-sm sm:text-base text-slate-600 list-disc pl-5">
+            <li data-i18n="exp1_b1">Merancang visi produk, arsitektur sistem, dan strategi komersialisasi <strong>SISBITE</strong>, perusahaan SaaS yang berfokus pada transformasi pembelajaran digital dan asesmen otomatis berbasis kecerdasan buatan.</li>
+            <li data-i18n="exp1_b2">Membangun dan meluncurkan platform pembelajaran daring (<strong>sisbite.com/courses</strong>) yang telah digunakan oleh <strong>316+ siswa aktif</strong>.</li>
+            <li data-i18n="exp1_b3">Mengembangkan modul penilaian esai otomatis berbasis AI (<em>AI essay-grading</em>) dan sistem respons kelas interaktif berbasis kode QR untuk meningkatkan efisiensi evaluasi pengajar serta keterlibatan siswa.</li>
+            <li data-i18n="exp1_b4">Mengelola siklus penuh pengembangan produk (<em>end-to-end product engineering</em>) mulai dari validasi kurikulum hingga infrastruktur cloud dan deployment produksi.</li>
+          </ul>
+        </article>
+
+        <!-- Peran 2: UNP Kediri -->
+        <article class="card-shadow bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-sm relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1.5 h-full bg-navy-800"></div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div>
+              <h3 class="font-display text-xl font-bold text-slate-900" data-i18n="exp2_role">Dosen Tetap (Asisten Ahli) & Peneliti AI</h3>
+              <p class="text-navy-700 font-semibold text-sm mt-0.5">Universitas Nusantara PGRI Kediri • Program Studi S-1 Sistem Informasi</p>
+            </div>
+            <div class="text-sm font-medium text-slate-500 sm:text-right">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold text-xs" data-i18n="exp2_period">Akademisi & Peneliti</span>
+              <p class="mt-1 text-xs text-slate-500" data-i18n="exp2_loc">Kediri, Jawa Timur</p>
+            </div>
+          </div>
+          <ul class="mt-4 space-y-2.5 text-sm sm:text-base text-slate-600 list-disc pl-5">
+            <li data-i18n="exp2_b1">Memimpin riset terapan di bidang Machine Learning dan Artificial Intelligence, termasuk pengembangan sistem pendukung keputusan berbasis <em>Random Forest</em>, <em>Explainable AI</em> (SHAP), dan <em>Retrieval-Augmented Generation</em> (RAG) menggunakan model bahasa lokal (<em>Llama-3-8B-Instruct</em>).</li>
+            <li data-i18n="exp2_b2">Mengampu mata kuliah inti rekayasa perangkat lunak dan teknologi cerdas: <em>Sistem Cerdas</em>, <em>Pengembangan Sistem Cerdas</em>, <em>Data Mining</em>, <em>Logika dan Algoritma</em>, <em>Software Development</em>, serta <em>Manajemen Bisnis Digital</em>.</li>
+            <li data-i18n="exp2_b3">Merancang kerangka kurikulum berbasis <em>Outcome-Based Education</em> (OBE) yang terintegrasi dengan subsistem evaluasi berbantuan AI.</li>
+          </ul>
+        </article>
+
+        <!-- Peran 3: Rumah Halal Indonesia -->
+        <article class="card-shadow bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-sm relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1.5 h-full bg-emerald-600"></div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div>
+              <h3 class="font-display text-xl font-bold text-slate-900">Digital Marketing Team Leader</h3>
+              <p class="text-emerald-700 font-semibold text-sm mt-0.5">Rumah Halal Indonesia (RHI)</p>
+            </div>
+            <div class="text-sm font-medium text-slate-500 sm:text-right">
+              <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold text-xs" data-i18n="exp3_period">2025 – Sekarang</span>
+              <p class="mt-1 text-xs text-slate-500" data-i18n="exp3_loc">Indonesia</p>
+            </div>
+          </div>
+          <ul class="mt-4 space-y-2.5 text-sm sm:text-base text-slate-600 list-disc pl-5">
+            <li data-i18n="exp3_b1">Merekrut, melatih, dan memimpin tim beranggotakan <strong>9 agen pemasaran digital</strong> dalam mengeksekusi kampanye akuisisi prospek (<em>lead generation</em>) dan konversi penjualan.</li>
+            <li data-i18n="exp3_b2">Membukukan penjualan <strong>3 unit properti dengan total nilai transaksi (GMV) sebesar Rp2,5 miliar</strong> dalam 1 tahun terakhir melalui strategi corong pemasaran digital (<em>digital marketing funnel</em>) terukur.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bagian 3: Riset, Publikasi & Karya Akademik -->
+    <section id="research" aria-labelledby="research-heading">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600" data-i18n="res_eyebrow">Otoritas Ilmiah</span>
+        <h2 id="research-heading" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1" data-i18n="res_title">
+          Rekam Jejak Riset, Publikasi & Karya Akademik
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="card-shadow bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-bold mb-3">Google Scholar</span>
+          <h3 class="font-display text-lg font-bold text-slate-900" data-i18n="res1_title">Dampak Publikasi Ilmiah</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed" data-i18n="res1_desc">
+            Penulis dan peneliti aktif dengan <strong>h-index 12 dan 504 kutipan ilmiah</strong> di bidang kecerdasan buatan terapan, penambangan data (<em>data mining</em>), pemodelan prediktif, serta visi komputer (<em>YOLO & Coordinate Attention Weighting</em>).
+          </p>
+        </div>
+
+        <div class="card-shadow bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-bold mb-3" data-i18n="res2_badge">Buku Referensi</span>
+          <h3 class="font-display text-lg font-bold text-slate-900" data-i18n="res2_title">Penulis Buku Ajar Komputasi</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed" data-i18n="res2_desc">
+            Menyusun buku ajar berjudul <em>“Logika Pemrograman Dasar: Menguasai Algoritma dengan Flowgorithm untuk Mahasiswa dan Siswa SMK”</em> sebagai fondasi kurikulum komputasi praktis.
+          </p>
+        </div>
+
+        <div class="card-shadow bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 text-xs font-bold mb-3">Peer Reviewer</span>
+          <h3 class="font-display text-lg font-bold text-slate-900" data-i18n="res3_title">Mitra Bestari Jurnal Ilmiah</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed" data-i18n="res3_desc">
+            Peninjau sejawat (<em>peer reviewer</em>) naskah ilmiah pada jurnal terakreditasi <strong>INTENSIF</strong> (Jurnal Ilmiah Penelitian dan Penerapan Teknologi Sistem Informasi).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian 4: Keahlian Teknis & Arsitektur Produk (Tech Stack) -->
+    <section id="stack" aria-labelledby="stack-heading">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600" data-i18n="stack_eyebrow">Kapabilitas Rekayasa</span>
+        <h2 id="stack-heading" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1" data-i18n="stack_title">
+          Keahlian Teknis & Arsitektur Produk
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Kategori 1: AI & Machine Learning -->
+        <div class="card-shadow bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm">
+          <h3 class="font-display text-base font-bold text-slate-900 pb-3 border-b border-slate-100 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+            <span>AI & Machine Learning</span>
+          </h3>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">LLM / SLM</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">RAG Architecture</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">LangChain</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">LlamaIndex</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">Ollama</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">Scikit-Learn</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">Explainable AI (SHAP)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">ChromaDB & FAISS</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">OpenCV & YOLO</span>
+          </div>
+        </div>
+
+        <!-- Kategori 2: Full-Stack & Cloud Engineering -->
+        <div class="card-shadow bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm">
+          <h3 class="font-display text-base font-bold text-slate-900 pb-3 border-b border-slate-100 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+            <span>Full-Stack & Cloud Engineering</span>
+          </h3>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">Python (FastAPI)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">Node.js & Express.js</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">React & Next.js</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">Tailwind CSS</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">PostgreSQL (Supabase)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">Docker</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">Vercel & Cloudflare</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">n8n Automation</span>
+          </div>
+        </div>
+
+        <!-- Kategori 3: Product & Growth -->
+        <div class="card-shadow bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm">
+          <h3 class="font-display text-base font-bold text-slate-900 pb-3 border-b border-slate-100 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+            <span>Product & Growth</span>
+          </h3>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">B2B / B2C SaaS Architecture</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">EdTech LMS Integration</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">Digital Marketing Funnel</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">Performance Analytics</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">Lead Generation Strategy</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian 5: Pendidikan Formal -->
+    <section id="education" aria-labelledby="education-heading">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600" data-i18n="edu_eyebrow">Kualifikasi Akademik</span>
+        <h2 id="education-heading" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1" data-i18n="edu_title">
+          Pendidikan Formal
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="card-shadow bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-navy-900 text-white font-display font-bold flex items-center justify-center shrink-0">S-2</div>
+          <div>
+            <h3 class="font-display text-lg font-bold text-slate-900" data-i18n="edu1_deg">Magister Teknik Informatika (S-2)</h3>
+            <p class="text-sm font-medium text-slate-600 mt-1">Universitas Amikom Yogyakarta</p>
+          </div>
+        </div>
+
+        <div class="card-shadow bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-blue-600 text-white font-display font-bold flex items-center justify-center shrink-0">S-1</div>
+          <div>
+            <h3 class="font-display text-lg font-bold text-slate-900" data-i18n="edu2_deg">Sarjana Sistem Informasi (S-1)</h3>
+            <p class="text-sm font-medium text-slate-600 mt-1">STMIK Kadiri</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer & Kontak -->
+  <footer id="contact" class="bg-navy-950 text-slate-300 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-10 border-b border-slate-800">
+        <div class="max-w-xl">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white" data-i18n="footer_title">
+            Mari Berdiskusi & Berkolaborasi
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-400 leading-relaxed" data-i18n="footer_desc">
+            Terbuka untuk diskusi pendanaan Pre-Seed PT SISBITE, kemitraan strategis implementasi teknologi edukasi AI, maupun kolaborasi riset terapan.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 no-print">
+          <a href="mailto:admin@sisbite.com" class="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition">
+            admin@sisbite.com
+          </a>
+          <a href="mailto:aidinaristi@unpkediri.ac.id" class="px-5 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 border border-slate-700 text-white font-semibold text-sm transition">
+            aidinaristi@unpkediri.ac.id
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+        <div>
+          <p class="font-semibold text-white">Aidina Ristyawan, M.Kom.</p>
+          <p class="mt-0.5">Kediri, Jawa Timur, Indonesia</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-5">
+          <a href="https://sisbite.com/courses" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">sisbite.com/courses</a>
+          <a href="https://www.linkedin.com/in/aidina-ristyawan/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">LinkedIn</a>
+          <a href="https://ristykdr.github.io/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">ristykdr.github.io</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Skrip Pengalih Bahasa (Indonesia / Inggris) -->
+  <script>
+    const translations = {
+      id: {
+        nav_traction: "Traksi Utama",
+        nav_experience: "Pengalaman",
+        nav_research: "Riset & Publikasi",
+        nav_stack: "Teknologi",
+        nav_contact: "Kontak",
+        btn_print: "Cetak / PDF",
+        hero_badge: "Terbuka untuk Pendanaan Pre-Seed & Kemitraan Strategis AI / EdTech",
+        hero_role: "Founder & CEO, PT SISBITE | Peneliti AI & Dosen Sistem Informasi",
+        hero_location: "Kediri, Jawa Timur, Indonesia",
+        exec_label: "Ringkasan Eksekutif (Profil Investor)",
+        exec_summary: "Pendiri startup EdTech berbasis kecerdasan buatan (AI-driven EdTech), peneliti Machine Learning dengan <strong>h-index 12 dan 504 sitasi</strong>, serta dosen Sistem Informasi dengan rekam jejak kepemimpinan komersial. Menggabungkan riset terapan Large Language Models (LLM), Retrieval-Augmented Generation (RAG), dan rekayasa perangkat lunak full-stack untuk membangun ekosistem pembelajaran dan asesmen otomatis di <strong>PT SISBITE</strong>. Terbukti mengakuisisi <strong>316+ siswa aktif</strong> secara organik sekaligus memimpin tim pemasaran digital yang membukukan transaksi properti senilai <strong>Rp2,5 miliar</strong>. Saat ini membuka putaran pendanaan <strong>Pre-Seed</strong> untuk mengakselerasi skala adopsi platform edukasi AI SISBITE.",
+        cta_business: "Hubungi Bisnis (admin@sisbite.com)",
+        cta_courses: "Jelajahi Kursus SISBITE",
+        cta_academic: "Email Akademik",
+        traction_eyebrow: "Validasi & Bukti Eksekusi",
+        traction_title: "Sorotan Pencapaian Utama",
+        traction_sub: "Founder-Market Fit: Riset AI + Rekayasa SaaS + Akuisisi Komersial",
+        metric1_tag: "Validasi Pengguna EdTech",
+        metric1_value: "316+ Siswa",
+        metric1_desc: "Pengguna aktif di platform pembelajaran <strong>sisbite.com/courses</strong> dengan modul penilaian esai otomatis berbasis AI dan respons kelas interaktif kode QR.",
+        metric2_tag: "Otoritas Riset AI & ML",
+        metric2_value: "h-index 12 • 504 Sitasi",
+        metric2_desc: "Rekam jejak publikasi ilmiah bereputasi pada bidang Machine Learning, Large Language Models (LLM/SLM), RAG, dan Computer Vision.",
+        metric3_tag: "Eksekusi Komersial & Tim",
+        metric3_value: "Rp2,5 Miliar GMV",
+        metric3_desc: "Membukukan penjualan 3 unit properti dalam 12 bulan terakhir melalui kepemimpinan tim beranggotakan 9 agen pemasaran digital di Rumah Halal Indonesia.",
+        exp_eyebrow: "Rekam Jejak Eksekusi",
+        exp_title: "Pengalaman Kepemimpinan & Kewirausahaan",
+        exp1_period: "2026 – Sekarang",
+        exp1_loc: "Kediri, Jawa Timur",
+        exp1_b1: "Merancang visi produk, arsitektur sistem, dan strategi komersialisasi <strong>SISBITE</strong>, perusahaan SaaS yang berfokus pada transformasi pembelajaran digital dan asesmen otomatis berbasis kecerdasan buatan.",
+        exp1_b2: "Membangun dan meluncurkan platform pembelajaran daring (<strong>sisbite.com/courses</strong>) yang telah digunakan oleh <strong>316+ siswa aktif</strong>.",
+        exp1_b3: "Mengembangkan modul penilaian esai otomatis berbasis AI (<em>AI essay-grading</em>) dan sistem respons kelas interaktif berbasis kode QR untuk meningkatkan efisiensi evaluasi pengajar serta keterlibatan siswa.",
+        exp1_b4: "Mengelola siklus penuh pengembangan produk (<em>end-to-end product engineering</em>) mulai dari validasi kurikulum hingga infrastruktur cloud dan deployment produksi.",
+        exp2_role: "Dosen Tetap (Asisten Ahli) & Peneliti AI",
+        exp2_period: "Akademisi & Peneliti",
+        exp2_loc: "Kediri, Jawa Timur",
+        exp2_b1: "Memimpin riset terapan di bidang Machine Learning dan Artificial Intelligence, termasuk pengembangan sistem pendukung keputusan berbasis <em>Random Forest</em>, <em>Explainable AI</em> (SHAP), dan <em>Retrieval-Augmented Generation</em> (RAG) menggunakan model bahasa lokal (<em>Llama-3-8B-Instruct</em>).",
+        exp2_b2: "Mengampu mata kuliah inti rekayasa perangkat lunak dan teknologi cerdas: <em>Sistem Cerdas</em>, <em>Pengembangan Sistem Cerdas</em>, <em>Data Mining</em>, <em>Logika dan Algoritma</em>, <em>Software Development</em>, serta <em>Manajemen Bisnis Digital</em>.",
+        exp2_b3: "Merancang kerangka kurikulum berbasis <em>Outcome-Based Education</em> (OBE) yang terintegrasi dengan subsistem evaluasi berbantuan AI.",
+        exp3_period: "2025 – Sekarang",
+        exp3_loc: "Indonesia",
+        exp3_b1: "Merekrut, melatih, dan memimpin tim beranggotakan <strong>9 agen pemasaran digital</strong> dalam mengeksekusi kampanye akuisisi prospek (<em>lead generation</em>) dan konversi penjualan.",
+        exp3_b2: "Membukukan penjualan <strong>3 unit properti dengan total nilai transaksi (GMV) sebesar Rp2,5 miliar</strong> dalam 1 tahun terakhir melalui strategi corong pemasaran digital (<em>digital marketing funnel</em>) terukur.",
+        res_eyebrow: "Otoritas Ilmiah",
+        res_title: "Rekam Jejak Riset, Publikasi & Karya Akademik",
+        res1_title: "Dampak Publikasi Ilmiah",
+        res1_desc: "Penulis dan peneliti aktif dengan <strong>h-index 12 dan 504 kutipan ilmiah</strong> di bidang kecerdasan buatan terapan, penambangan data (<em>data mining</em>), pemodelan prediktif, serta visi komputer (<em>YOLO & Coordinate Attention Weighting</em>).",
+        res2_badge: "Buku Referensi",
+        res2_title: "Penulis Buku Ajar Komputasi",
+        res2_desc: "Menyusun buku ajar berjudul <em>“Logika Pemrograman Dasar: Menguasai Algoritma dengan Flowgorithm untuk Mahasiswa dan Siswa SMK”</em> sebagai fondasi kurikulum komputasi praktis.",
+        res3_title: "Mitra Bestari Jurnal Ilmiah",
+        res3_desc: "Peninjau sejawat (<em>peer reviewer</em>) naskah ilmiah pada jurnal terakreditasi <strong>INTENSIF</strong> (Jurnal Ilmiah Penelitian dan Penerapan Teknologi Sistem Informasi).",
+        stack_eyebrow: "Kapabilitas Rekayasa",
+        stack_title: "Keahlian Teknis & Arsitektur Produk",
+        edu_eyebrow: "Kualifikasi Akademik",
+        edu_title: "Pendidikan Formal",
+        edu1_deg: "Magister Teknik Informatika (S-2)",
+        edu2_deg: "Sarjana Sistem Informasi (S-1)",
+        footer_title: "Mari Berdiskusi & Berkolaborasi",
+        footer_desc: "Terbuka untuk diskusi pendanaan Pre-Seed PT SISBITE, kemitraan strategis implementasi teknologi edukasi AI, maupun kolaborasi riset terapan."
+      },
+      en: {
+        nav_traction: "Key Traction",
+        nav_experience: "Experience",
+        nav_research: "Research",
+        nav_stack: "Tech Stack",
+        nav_contact: "Contact",
+        btn_print: "Print / PDF",
+        hero_badge: "Open for Pre-Seed Investment & Strategic AI / EdTech Partnerships",
+        hero_role: "Founder & CEO, PT SISBITE | AI Researcher & Information Systems Lecturer",
+        hero_location: "Kediri, East Java, Indonesia",
+        exec_label: "Executive Summary (Investor Profile)",
+        exec_summary: "AI-driven EdTech startup founder, Machine Learning researcher with an <strong>h-index of 12 and 504 citations</strong>, and Information Systems lecturer with proven commercial leadership. Combines applied research in Large Language Models (LLM), Retrieval-Augmented Generation (RAG), and full-stack software engineering to build an automated learning and assessment ecosystem at <strong>PT SISBITE</strong>. Demonstrated organic acquisition of <strong>316+ active students</strong> while leading a digital marketing team that closed <strong>IDR 2.5 Billion in property GMV</strong>. Currently raising a <strong>Pre-Seed round</strong> to accelerate the adoption of SISBITE's AI education platform.",
+        cta_business: "Contact Business (admin@sisbite.com)",
+        cta_courses: "Explore SISBITE Courses",
+        cta_academic: "Academic Email",
+        traction_eyebrow: "Validation & Execution Proof",
+        traction_title: "Key Traction & Metrics",
+        traction_sub: "Founder-Market Fit: AI Research + SaaS Engineering + Commercial Execution",
+        metric1_tag: "EdTech User Validation",
+        metric1_value: "316+ Students",
+        metric1_desc: "Active learners on <strong>sisbite.com/courses</strong> utilizing automated AI essay-grading modules and QR-based interactive classroom response tools.",
+        metric2_tag: "AI & ML Research Authority",
+        metric2_value: "h-index 12 • 504 Citations",
+        metric2_desc: "Peer-reviewed scientific publications across Machine Learning, Large Language Models (LLM/SLM), RAG, and Computer Vision.",
+        metric3_tag: "Commercial & Team Execution",
+        metric3_value: "IDR 2.5B GMV",
+        metric3_desc: "Closed 3 residential property units within 12 months by leading a team of 9 digital marketing agents at Rumah Halal Indonesia.",
+        exp_eyebrow: "Execution Track Record",
+        exp_title: "Leadership, Entrepreneurship & Academic Experience",
+        exp1_period: "2026 – Present",
+        exp1_loc: "Kediri, East Java",
+        exp1_b1: "Architecting product vision, system infrastructure, and commercialization strategy for <strong>SISBITE</strong>, an AI-powered SaaS company transforming digital learning and automated educational assessment.",
+        exp1_b2: "Built and launched the online learning platform (<strong>sisbite.com/courses</strong>), organically growing to <strong>316+ active students</strong>.",
+        exp1_b3: "Engineered an automated <em>AI essay-grading</em> engine and QR-based interactive classroom response system to streamline educator grading workflows and boost student engagement.",
+        exp1_b4: "Leading end-to-end product engineering from curriculum validation to cloud infrastructure and production deployment.",
+        exp2_role: "Permanent Lecturer (Asisten Ahli) & AI Researcher",
+        exp2_period: "Faculty & Researcher",
+        exp2_loc: "Kediri, East Java",
+        exp2_b1: "Leading applied Machine Learning and AI research, including decision support systems built with <em>Random Forest</em>, <em>Explainable AI</em> (SHAP), and <em>Retrieval-Augmented Generation</em> (RAG) powered by local LLMs (<em>Llama-3-8B-Instruct</em>).",
+        exp2_b2: "Teaching core software engineering and intelligent systems courses: <em>Intelligent Systems</em>, <em>Intelligent Systems Development</em>, <em>Data Mining</em>, <em>Logic and Algorithms</em>, <em>Software Development</em>, and <em>Digital Business Management</em>.",
+        exp2_b3: "Designed an <em>Outcome-Based Education</em> (OBE) curriculum framework integrated with AI-assisted evaluation subsystems.",
+        exp3_period: "2025 – Present",
+        exp3_loc: "Indonesia",
+        exp3_b1: "Recruited, trained, and led a team of <strong>9 digital marketing agents</strong> executing data-driven lead generation and sales conversion campaigns.",
+        exp3_b2: "Generated <strong>3 property unit sales totaling IDR 2.5 Billion in Gross Merchandise Value (GMV)</strong> over the past 12 months through measurable digital marketing funnels.",
+        res_eyebrow: "Scientific Authority",
+        res_title: "Research, Publications & Academic Contributions",
+        res1_title: "Scientific Publication Impact",
+        res1_desc: "Active researcher and author with an <strong>h-index of 12 and 504 citations</strong> covering applied AI, data mining, predictive modeling, and Computer Vision (<em>YOLO & Coordinate Attention Weighting</em>).",
+        res2_badge: "Published Textbook",
+        res2_title: "Computing Textbook Author",
+        res2_desc: "Authored the textbook <em>“Logika Pemrograman Dasar: Menguasai Algoritma dengan Flowgorithm untuk Mahasiswa dan Siswa SMK”</em> as a practical foundation for algorithmic thinking.",
+        res3_title: "Academic Peer Reviewer",
+        res3_desc: "Scientific manuscript peer reviewer for the accredited journal <strong>INTENSIF</strong> (Journal of Information Systems Technology Research and Application).",
+        stack_eyebrow: "Engineering Capabilities",
+        stack_title: "Technical Architecture & Core Stack",
+        edu_eyebrow: "Academic Qualifications",
+        edu_title: "Formal Education",
+        edu1_deg: "Master of Informatics Engineering (M.Kom.)",
+        edu2_deg: "Bachelor of Information Systems (S.Kom.)",
+        footer_title: "Let's Connect & Collaborate",
+        footer_desc: "Open to Pre-Seed investment discussions for PT SISBITE, strategic AI EdTech implementation partnerships, and applied research collaborations."
+      }
+    };
+
+    function setLanguage(lang) {
+      document.documentElement.lang = lang;
+      const dict = translations[lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      const btnId = document.getElementById('btn-id');
+      const btnEn = document.getElementById('btn-en');
+      if (lang === 'id') {
+        btnId.className = 'px-2.5 py-1 text-xs font-semibold rounded-md bg-blue-600 text-white transition';
+        btnEn.className = 'px-2.5 py-1 text-xs font-semibold rounded-md text-slate-300 hover:text-white transition';
+      } else {
+        btnEn.className = 'px-2.5 py-1 text-xs font-semibold rounded-md bg-blue-600 text-white transition';
+        btnId.className = 'px-2.5 py-1 text-xs font-semibold rounded-md text-slate-300 hover:text-white transition';
+      }
+    }
+  </script>
+</body>
+</html>
+
+<!-- <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -126,4 +752,4 @@
 </script>
 
 </body>
-</html>
+</html> -->
